@@ -4,9 +4,10 @@ The script locates and extracts all ZIP files in a specified directory using 7-Z
 ***
 
 `
-for /R "Q:\Documentations\StoresData\Zipped\" %%I in ("*.zip") do (
-  "C:\Program Files (x86)\7-Zip\7z.exe" x -y -o"Q:\Documentations\StoresData\Unzipped\" "%%~fI" 
-)
+for /R "Q:\Documentations\StoresData\Zipped\" %%I in ("*.zip") 
+	do (
+			"C:\Program Files (x86)\7-Zip\7z.exe" x -y -o"Q:\Documentations\StoresData\Unzipped\" "%%~fI" 
+		)
 copy Q:\Documentations\StoresData\Unzipped\CLR_STOREMSTR_*.txt Q:\Documentations\StoresData\Unzipped\CLR_STOREMSTR_MERGED.txt
 `
 
