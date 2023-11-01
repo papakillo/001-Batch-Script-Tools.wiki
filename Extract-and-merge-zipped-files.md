@@ -18,3 +18,8 @@ The script starts by using a for loop to iterate through all the ZIP files in th
 For each ZIP file found (%%I), the script runs the 7-Zip executable ("C:\Program Files (x86)\7-Zip\7z.exe") with the x command to extract the contents of the ZIP file.
 -y is used to auto-confirm prompts and -o specifies the output directory, "Q:\Documentations\StoresData\Unzipped", where the extracted files will be placed.
 "%%~fI" represents the full path of the currently iterated ZIP file within the loop.
+
+### Merging Specific Text Files:
+
+Once the extraction is completed, the script uses the copy command to merge specific text files.
+It copies all text files in "Q:\Documentations\StoresData\Unzipped" that match the pattern "CLR_STOREMSTR_*.txt" into a single file named "CLR_STOREMSTR_MERGED.txt".
