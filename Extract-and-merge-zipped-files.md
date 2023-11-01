@@ -1,5 +1,8 @@
 This batch script performs several actions using the 7-Zip utility and file manipulation commands.
 The script locates and extracts all ZIP files in a specified directory using 7-Zip. Subsequently, it merges specific text files from the extracted content into a single file. This is a practical script for automating the extraction of ZIP files and consolidating specific text-based data from these files.
+
+***
+
 `
 for /R "Q:\Documentations\StoresData\Zipped\" %%I in ("*.zip") do (
   "C:\Program Files (x86)\7-Zip\7z.exe" x -y -o"Q:\Documentations\StoresData\Unzipped\" "%%~fI" 
