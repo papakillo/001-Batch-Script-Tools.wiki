@@ -1,4 +1,16 @@
-The provided script appears to perform a series of file-related operations, including locating, extracting, archiving, and triggering completion of a data processing task. Below is an analysis and a suggested appropriate name:
+The provided script appears to perform a series of file-related operations, including locating, extracting, archiving, and triggering completion of a data processing task. Below is an explanation of the script. Please replace names of folders with your own names.
+
+***
+`for /R "\\adub\na\" %%I in ("sales**.zip") do (
+  "C:\Program Files\7-Zip\7z.exe" x -y -o"C:\Wherescape\inbound\data\EU_FILES\sales" "%%~fI" 
+)
+
+move \\adub\na\sales_*.zip \\adub\eu_folder\_Archive\
+
+echo 1 > C:\Wherescape\inbound\data\NA_FILES\sales\complete.trg`
+
+***
+
 
 1. **Commented Description**:
    - The initial comment lines describe the purpose of the script, indicating it searches the "NA1010" folder for ZIP files matching the pattern "CEU_SALES*.zip".
@@ -13,8 +25,3 @@ The provided script appears to perform a series of file-related operations, incl
 
 4. **Trigger File Generation**:
    - Finally, it creates a trigger file named "complete.trg" in the directory "C:\Wherescape\inbound\data\NA_FILES\CEU_SALES\". The file content is "1", serving as a signal or indicator of the completion of the process.
-
-**Suggested Name for the Script**:
-**"NA1010_CEU_SALES_Processing.bat"**
-
-This name reflects the purpose of the script - handling specific data files with the identifier "CEU_SALES" within the "NA1010" directory, including extraction, archiving, and signaling the completion of the task.
